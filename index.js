@@ -732,10 +732,15 @@ async function manejarMensaje(sock, msg) {
   let grupo = null;
   let meta = null;
   let participantes = [];
+  let esAdmin = false;
   if (esGrupo) {
     grupo = db.getGroup(remoteJid);
     meta = await obtenerMetaGrupo(sock, remoteJid).catch(() => null);
     participantes = meta?.participants || [];
+    // Se calcula aqui porque el anti-link (abajo) ya lo necesita.
+    // Antes esta variable se declaraba mas abajo y podia tumbar el
+    // manejo de mensajes del grupo antes de llegar al comando.
+    esAdmin = esAdminDelGrupo(participantes, sender, senderAlt);
 
     // Actividad + créditos por escribir (en grupo)
     db.registrarActividad(remoteJid, sender);
@@ -816,7 +821,8 @@ async function manejarMensaje(sock, msg) {
   const args = partes.slice(1);
   const argsTexto = texto.slice((prefijoUsado || PREFIX).length + (partes[0] || '').length).trim();
 
-  const esAdmin = esGrupo ? esAdminDelGrupo(participantes, sender, senderAlt) : false;
+  // esAdmin ya se calculo arriba (en grupos). En chat privado es false.
+  console.log(`⌨️ Comando: ${PREFIX}${comando} | de: ${sender} | grupo: ${esGrupo} | admin: ${esAdmin}`);
   const esDuenioFlag = soyDuenio;
 
   const soloGrupo = async () => {
