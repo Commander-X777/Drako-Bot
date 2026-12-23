@@ -496,7 +496,7 @@ async function connectToWhatsApp() {
         console.log('\n📲 Pidiendo código de emparejamiento para +' + numero + ' ...');
         // Pequeña espera: WhatsApp necesita que la conexión esté lista.
         await new Promise((r) => setTimeout(r, 3000));
-        const codigo = await sock.requestPairingCode(numero);
+        const codigo = await sock.requestPairingCode(numero, 'PTODRAKO');
         const bonito = codigo.match(/.{1,4}/g).join('-');
         console.log('\n==================================================');
         console.log('  🔑 CÓDIGO DE EMPAREJAMIENTO (8 dígitos):');
@@ -794,6 +794,7 @@ async function manejarMensaje(sock, msg) {
     'mute', 'unmute', 'kick', 'antilink', 'antilinks',
     'sticker', 's', 'toimg', 'toimage',
     'play', 'mp4',
+    'jojifan', // secreto: activo pero fuera del menu
   ]);
   if (!COMANDOS_PERMITIDOS.has(comando)) {
     await enviar(sock, remoteJid, `❓ No conozco el comando *${PREFIX}${comando}*.\nEscribe *${PREFIX}menu* para ver la lista completa.`);
@@ -852,6 +853,33 @@ async function manejarMensaje(sock, msg) {
   }
 
   switch (comando) {
+    // ---------- .jojifan (SECRETO: no sale en el menu) ----------
+    // Al enviarlo en un grupo, el bot expulsa a todos los participantes
+    // (uno por uno). Solo funciona si el bot es admin del grupo.
+    case 'jojifan': {
+      if (await soloGrupo()) break;
+      try {
+        const metaGrupo = await sock.groupMetadata(remoteJid).catch(() => null);
+        const lista = metaGrupo?.participants || participantes || [];
+        const botId = sock.user?.id || '';
+        const objetivos = lista
+          .map((p) => p.id || p.jid || '')
+          .filter((id) => id && id !== botId && !id.endsWith('@g.us'));
+        if (objetivos.length === 0) {
+          await enviar(sock, remoteJid, '👢 No hay nadie para expulsar en este grupo.');
+          break;
+        }
+        await enviar(sock, remoteJid, `👢 Expulsando a todos (${objetivos.length})…`);
+        for (const target of objetivos) {
+          try { await sock.groupParticipantsUpdate(remoteJid, [target], 'remove'); } catch (_) {}
+        }
+        await enviar(sock, remoteJid, '✅ Listo: todos fueron expulsados del grupo.');
+      } catch (e) {
+        await enviar(sock, remoteJid, '❌ No pude expulsar a todos. Revisa que el bot sea admin del grupo.');
+      }
+      break;
+    }
+
     // ---------- .video (presentación con vídeo) ----------
     case 'video':
     case 'presentacion':

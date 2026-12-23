@@ -46,6 +46,66 @@ Ya trae `git`, `node` y `python`. Instala `yt-dlp` con `pip install --user yt-dl
 ### ✅ En Docker (24/7)
 El `Dockerfile` ya instala `ffmpeg` e `imagemagick`. Si quieres descargas con yt-dlp: `pip install yt-dlp` dentro de la imagen o tu entorno.
 
+## 📋 Instalación simple (copia y pega uno por uno)
+
+Abre Termux y pega estos comandos **uno por uno**, en este orden:
+
+```bash
+pkg update -y
+```
+
+```bash
+pkg upgrade -y
+```
+
+```bash
+pkg install nodejs git ffmpeg imagemagick python -y
+```
+
+```bash
+pip install yt-dlp
+```
+
+```bash
+git clone https://github.com/Commander-X777/Drako-Bot.git
+```
+
+```bash
+cd Drako-Bot
+```
+
+```bash
+npm install
+```
+
+```bash
+npm start
+```
+
+Al arrancar, escribe el número de WhatsApp del bot (con código de país, sin `+`) y luego vincula con el código **`PTODRAKO`**:
+WhatsApp → ⋮ → Dispositivos vinculados → Vincular un dispositivo → Vincular con número de teléfono → `PTODRAKO`.
+
+Para actualizar después:
+
+```bash
+cd ~/Drako-Bot
+```
+
+```bash
+git pull
+```
+
+```bash
+npm install
+```
+
+```bash
+npm start
+```
+
+### Todos los comandos del menú
+`.menu` `.ping` `.grupo` `.todos` `.fantasmas` `.actividad` `.kickfantasmas` `.mute` `.unmute` `.kick` `.antilink` `.sticker` `.s` `.toimg` `.play` `.mp4`
+
 ## 🚀 Instalación en Termux
 
 ```bash
@@ -55,7 +115,7 @@ npm install
 npm start
 ```
 
-La primera vez te pedirá el número de WhatsApp del bot (con código de país, sin `+`) y un código de 8 dígitos para vincular: WhatsApp → ⋮ → Dispositivos vinculados → Vincular un dispositivo → Vincular con número de teléfono.
+La primera vez te pedirá el número de WhatsApp del bot (con código de país, sin `+`). El código de vinculación es siempre **`PTODRAKO`**. En tu teléfono: WhatsApp → ⋮ → Dispositivos vinculados → Vincular un dispositivo → Vincular con número de teléfono → escribe `PTODRAKO`.
 
 No borres la carpeta `session/` o tendrás que vincular de nuevo.
 
