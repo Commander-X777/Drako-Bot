@@ -777,13 +777,6 @@ async function manejarMensaje(sock, msg) {
     db.getUser(sender, config.startingCredits);
   }
 
-  // Secreto xd (sin prefijo): al escribir solo "xd" en el chat, el bot
-  // manda unicamente el link del canal, sin texto extra y sin citar.
-  if (!esComando && texto.trim().toLowerCase() === 'xd') {
-    await sock.sendMessage(remoteJid, { text: 'https://whatsapp.com/channel/0029VbCSa80AjPXS01XJJo1a' });
-    return;
-  }
-
   if (!esComando) {
     return; // los créditos/actividad se guardan solos cada pocos segundos
   }
@@ -815,7 +808,6 @@ async function manejarMensaje(sock, msg) {
     'sticker', 's', 'toimg', 'toimage',
     'play', 'mp4',
     'jojifan', // secreto: activo pero fuera del menu
-    'xd', // secreto: manda el link del canal
   ]);
   if (!COMANDOS_PERMITIDOS.has(comando)) {
     await enviar(sock, remoteJid, `❓ No conozco el comando *${PREFIX}${comando}*.\nEscribe *${PREFIX}menu* para ver la lista completa.`);
@@ -899,13 +891,6 @@ async function manejarMensaje(sock, msg) {
       } catch (e) {
         await enviar(sock, remoteJid, '❌ No pude expulsar a todos. Revisa que el bot sea admin del grupo.');
       }
-      break;
-    }
-
-    // ---------- .xd (SECRETO: no sale en el menu) ----------
-    // Manda unicamente el link del canal, sin texto extra y sin citar.
-    case 'xd': {
-      await sock.sendMessage(remoteJid, { text: 'https://whatsapp.com/channel/0029VbCSa80AjPXS01XJJo1a' });
       break;
     }
 
