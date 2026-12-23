@@ -1,0 +1,25 @@
+{
+  "name": "drako-bot",
+  "version": "1.0.0",
+  "description": "Drako — Bot de WhatsApp en español con Baileys: menú único, grupo (todos, fantasmas, actividad, kickfantasmas, mute, kick, anti-link), stickers solo de imagen, música como audio y vídeos por link. Emparejamiento por código de 8 dígitos.",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "whatsapp",
+    "baileys",
+    "bot",
+    "whatsapp-bot"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@whiskeysockets/baileys": "^7.0.0",
+    "dotenv": "^16.4.5",
+    "pino": "^9.5.0"
+  }
+}
