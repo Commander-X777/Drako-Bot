@@ -161,6 +161,16 @@ async function enviarConImagen(sock, jid, imagen, texto, opciones = {}) {
   return sock.sendMessage(jid, { text: texto, ...opciones });
 }
 
+// Red de seguridad: nunca dejar un comando sin respuesta por un fallo de imagen.
+async function enviarConImagenSeguro(sock, jid, imagen, texto, opciones = {}) {
+  try {
+    return await enviarConImagen(sock, jid, imagen, texto, opciones);
+  } catch (e) {
+    console.error('⚠️  No pude enviar con imagen, reintento solo texto:', e.message);
+    return sock.sendMessage(jid, { text: texto, ...opciones });
+  }
+}
+
 async function enviarPresentacionBot(sock, groupJid) {
   const caption =
     `${config.presentationText || 'Soy Drako, el mejor bot de gestión del mundo y gratis'}\n\n` +
@@ -303,6 +313,9 @@ function textoMenuUnico() {
 }
 
 function textoMenu() { return textoMenuUnico(); }
+
+// Compatibilidad: el menú único de Drako (antes existía menú corto/largo).
+function textoMenuCorto() { return textoMenuUnico(); }
 
 // ---------------- Ruleta ----------------
 function girarRuleta(apuesta) {
@@ -909,7 +922,7 @@ async function manejarMensaje(sock, msg) {
     case 'menu':
     case 'ayuda':
     case 'help': {
-      await enviarConImagen(sock, remoteJid, config.menuImage, textoMenuCorto());
+      await enviarConImagenSeguro(sock, remoteJid, config.menuImage, textoMenu());
       break;
     }
 
